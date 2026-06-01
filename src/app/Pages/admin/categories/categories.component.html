@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0 fw-bold">Category List</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 15%">Sr No</th>
+                <th>Category Name</th>
+                <th style="width: 25%">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of products$ | async; let index = index">
+                <td class="fw-bold">{{ index + 1 }}</td>
+
+                <td class="text-capitalize fw-semibold text-start ps-4">{{ item }}</td>
+
+                <td>
+                  <button class="btn btn-sm btn-primary me-2">
+                    <i class="fa fa-pencil"></i> Edit
+                  </button>
+                  <button class="btn btn-sm btn-danger"><i class="fa fa-trash"></i> Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div *ngIf="!(products$ | async)" class="text-center my-4">
+            <div class="spinner-border text-primary spinner-border-sm" role="status"></div>
+            <span class="ms-2 text-muted">Loading Categories...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

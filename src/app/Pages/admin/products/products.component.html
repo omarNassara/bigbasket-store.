@@ -1,0 +1,110 @@
+<div class="row">
+  <div [ngClass]="isSidePanelVisible ? 'col-8' : 'col-12'">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <div class="row">
+          <div class="col-6 fw-bold">Product List</div>
+          <div class="col-6 text-end">
+            <button class="btn btn-sm btn-success" (click)="openSidePanel()">Add New</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4 col-sm-6 mb-3" *ngFor="let product of ProductsList">
+            <div class="card h-100">
+              <img
+                class="card-img-top p-2"
+                style="height: 12rem; object-fit: contain"
+                [src]="product.image"
+                alt="Product image"
+              />
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="card-title text-truncate" [title]="product.title">
+                    {{ product.title }}
+                  </h5>
+                  <p class="badge bg-secondary mb-1">{{ product.category }}</p>
+                  <p class="text-danger fw-bold">${{ product.price }}</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-sm btn-primary w-50" (click)="onEdit(product)">
+                    Edit
+                  </button>
+                  <button class="btn btn-sm btn-danger w-50" (click)="onDelete(product.id)">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-4" *ngIf="isSidePanelVisible">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <div class="row">
+          <div class="col-6 fw-bold">New Product</div>
+          <div class="col-6 text-end">
+            <button class="btn btn-sm btn-danger" (click)="closeSidePanel()">Close</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row mb-2">
+          <div class="col-12">
+            <label class="form-label fw-semibold">Title (Name)</label>
+            <input type="text" [(ngModel)]="productObj.title" class="form-control" />
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-6">
+            <label class="form-label fw-semibold">Price</label>
+            <input type="number" [(ngModel)]="productObj.price" class="form-control" />
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold">Category</label>
+            <select [(ngModel)]="productObj.category" class="form-select">
+              <option *ngFor="let cate of categoryList" [value]="cate.categoryName">
+                {{ cate.categoryName }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-12">
+            <label class="form-label fw-semibold">Image Url</label>
+            <input type="text" [(ngModel)]="productObj.image" class="form-control" />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label class="form-label fw-semibold">Product Description</label>
+            <textarea rows="4" [(ngModel)]="productObj.description" class="form-control"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-6">
+            <button class="btn btn-secondary w-100">Reset</button>
+          </div>
+          <div class="col-6">
+            <button class="btn btn-success w-100" *ngIf="productObj.id == 0" (click)="onSave()">
+              Create Product
+            </button>
+            <button class="btn btn-primary w-100" *ngIf="productObj.id != 0" (click)="onUpdate()">
+              Update Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom py-2 shadow-sm">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center" routerLink="/products">
+      <div
+        class="brand-box bg-success text-white px-2 py-1 rounded fw-bold me-1"
+        style="background-color: #84c225 !important"
+      >
+        bb
+      </div>
+      <span class="fw-bold text-dark" style="font-size: 1.2rem">bigbasket</span>
+    </a>
+
+    <div class="dropdown me-3">
+      <button
+        class="btn text-white fw-bold px-3 d-flex align-items-center dropdown-toggle header-cat-btn"
+        type="button"
+        style="background-color: #84c225"
+      >
+        Shop by Category
+      </button>
+    </div>
+
+    <div class="flex-grow-1 mx-4 d-none d-md-block">
+      <div class="input-group">
+        <input type="text" class="form-control search-input" placeholder="Search for Products..." />
+        <button class="btn btn-outline-secondary search-btn" type="button">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <button
+        class="btn btn-light btn-sm text-muted border d-flex align-items-center px-3 py-2 rounded"
+      >
+        <i class="fa fa-map-marker me-2 text-success"></i> Select Location
+      </button>
+
+      <ul class="navbar-nav d-flex flex-row gap-3">
+        <li class="nav-item">
+          <a
+            class="nav-link fw-semibold text-dark p-0"
+            routerLink="/products"
+            routerLinkActive="active-link"
+            >Products</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link fw-semibold text-dark p-0"
+            routerLink="/categories"
+            routerLinkActive="active-link"
+            >Category</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link fw-semibold text-dark p-0"
+            routerLink="/orders"
+            routerLinkActive="active-link"
+            >Orders</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link fw-semibold text-dark p-0"
+            routerLink="/dashboard"
+            routerLinkActive="active-link"
+            >Dashboard</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-4 mt-4">
+  <router-outlet></router-outlet>
+</div>
